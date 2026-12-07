@@ -1519,12 +1519,20 @@ img, video, canvas {
   transform: translateY(-2px);
 }
 
-.loc-tab-btn.active {
+.loc-tab-btn.active,
+.loc-tab-btn[aria-selected="true"] {
   background: #ffffff !important;
   border-color: #ffffff !important;
   color: #000000 !important;
   box-shadow: 0 12px 35px rgba(255, 255, 255, 0.18), 0 0 0 1px #ffffff;
   transform: translateY(-3px);
+}
+
+.loc-tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 18px 0;
+  border-block-end: 3px solid currentColor;
 }
 
 .loc-tab-btn .tab-title {
@@ -1537,7 +1545,8 @@ img, video, canvas {
   transition: color 0.2s ease;
 }
 
-.loc-tab-btn.active .tab-title {
+.loc-tab-btn.active .tab-title,
+.loc-tab-btn[aria-selected="true"] .tab-title {
   color: #000000 !important;
 }
 
@@ -1548,7 +1557,8 @@ img, video, canvas {
   transition: color 0.2s ease;
 }
 
-.loc-tab-btn.active .tab-subtitle {
+.loc-tab-btn.active .tab-subtitle,
+.loc-tab-btn[aria-selected="true"] .tab-subtitle {
   color: #333333 !important;
   font-weight: 500;
 }
@@ -1564,7 +1574,8 @@ img, video, canvas {
   transition: all 0.25s ease;
 }
 
-.loc-tab-btn.active .tab-status-dot {
+.loc-tab-btn.active .tab-status-dot,
+.loc-tab-btn[aria-selected="true"] .tab-status-dot {
   background: #000000;
   box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.12);
 }

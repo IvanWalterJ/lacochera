@@ -576,7 +576,7 @@ function openServiceModal(service) {
   pointsEl.innerHTML = service.points.map((p) => `<li>${p}</li>`).join('');
 
   const waBtn = document.getElementById('modal-wa-btn');
-  const msg = `Hola, quiero consultar disponibilidad y valor para el tratamiento "${service.title}" en La Cochera Mall Sport. Mi auto es: [Indicar modelo]`;
+  const msg = `Hola, quiero consultar disponibilidad y valor para el tratamiento "${service.title}" en La Cochera. Mi auto es: [Indicar modelo]`;
   waBtn.href = `https://wa.me/56940566309?text=${encodeURIComponent(msg)}`;
 
   modal.showModal();
@@ -763,40 +763,8 @@ function setupScrollAnimations() {
    LOCATION SWITCHER (SEDES & SERVICIO A DOMICILIO)
    ========================================================================== */
 const locationsCatalog = {
-  mallsport: {
-    badge: 'ATELIER MALL SPORT · LAS CONDES',
-    headline: 'En el epicentro del automovilismo deportivo',
-    addressTitle: 'Dirección de Taller',
-    addressHtml: 'Mall Sport, Nivel Subterráneo -1<br>Av. Las Condes 13451, Las Condes, Santiago',
-    accessTitle: 'Acceso Vehicular',
-    accessHtml: 'Ingreso por rampa directa al nivel -1. Bahías cerradas frente al sector de servicios.',
-    hoursTitle: 'Horario de Operación',
-    hoursHtml: 'Lunes a Sábado: 09:30 a 19:30 hrs<br>Domingo: Con reserva previa',
-    contactTitle: 'Contacto Inmediato',
-    contactHtml: '(+56) 9 4056 6309 · contacto@cochera.cl',
-    btnText: 'Abrir en Google Maps',
-    btnUrl: 'https://maps.google.com/?q=Mall+Sport+Av+Las+Condes+13451+Las+Condes+Chile',
-    isDomicilio: false,
-    mapSrc: 'https://maps.google.com/maps?q=Mall+Sport+Av+Las+Condes+13451+Las+Condes+Chile&t=&z=15&ie=UTF8&iwloc=&output=embed'
-  },
-  manquehue: {
-    badge: 'ATELIER STUDIO · LAS CONDES',
-    headline: 'Estudio de detallado integral y PPF',
-    addressTitle: 'Dirección de Taller',
-    addressHtml: 'Av. Manquehue Sur 882, Las Condes, Santiago',
-    accessTitle: 'Acceso Vehicular',
-    accessHtml: 'Bahías especializadas con iluminación técnica de corrección óptica y zona de protección.',
-    hoursTitle: 'Horario de Operación',
-    hoursHtml: 'Lunes a Sábado: 09:00 a 19:30 hrs<br>Domingo: Con reserva previa',
-    contactTitle: 'Contacto Inmediato',
-    contactHtml: '(+56) 9 4056 6309 · contacto@cochera.cl',
-    btnText: 'Abrir en Google Maps',
-    btnUrl: 'https://maps.google.com/?q=Av+Manquehue+Sur+882+Las+Condes+Santiago+Chile',
-    isDomicilio: false,
-    mapSrc: 'https://maps.google.com/maps?q=Av+Manquehue+Sur+882+Las+Condes+Santiago+Chile&t=&z=15&ie=UTF8&iwloc=&output=embed'
-  },
   express: {
-    badge: 'SEDE EXPRESS · LA REINA',
+    badge: 'LA COCHERA EXPRESS · LA REINA',
     headline: 'Mantenimiento express y lavado studio',
     addressTitle: 'Dirección de Sede',
     addressHtml: 'Av. Nueva Larraín 8320, La Reina, Santiago',
@@ -808,33 +776,67 @@ const locationsCatalog = {
     contactHtml: '(+56) 9 4056 6309 · contacto@cochera.cl',
     btnText: 'Abrir en Google Maps',
     btnUrl: 'https://maps.google.com/?q=Av+Nueva+Larrain+8320+La+Reina+Santiago+Chile',
-    isDomicilio: false,
+    visualCard: null,
     mapSrc: 'https://maps.google.com/maps?q=Av+Nueva+Larrain+8320+La+Reina+Santiago+Chile&t=&z=15&ie=UTF8&iwloc=&output=embed'
   },
-  domicilio: {
-    badge: 'SERVICIO EXCLUSIVO A DOMICILIO',
+  atelier: {
+    badge: 'LA COCHERA ATELIER · SERVICIO A DOMICILIO',
     headline: 'El estándar de La Cochera directo en tu garaje',
     addressTitle: 'Modalidad de Servicio',
-    addressHtml: 'Atención personalizada en tu residencia o lugar de resguardo',
+    addressHtml: 'Servicio a domicilio (previo agendamiento)',
     accessTitle: 'Requerimientos Técnicos',
     accessHtml: 'Llevamos todo el equipamiento y productos profesionales. Solo requerimos espacio techado y toma de energía eléctrica.',
     hoursTitle: 'Horario y Coordinación',
-    hoursHtml: 'Lunes a Sábado: Agenda exclusiva con coordinación previa',
+    hoursHtml: 'Lunes a Sábado: Atención exclusiva con previo agendamiento',
     contactTitle: 'Contacto Inmediato',
     contactHtml: '(+56) 9 4056 6309 · contacto@cochera.cl',
-    btnText: 'Coordinar Visita por WhatsApp',
-    btnUrl: 'https://wa.me/56940566309?text=Hola,%20quiero%20coordinar%20el%20Servicio%20a%20Domicilio%20de%20La%20Cochera',
-    isDomicilio: true,
+    btnText: 'Agendar Visita por WhatsApp',
+    btnUrl: 'https://wa.me/56940566309?text=Hola,%20quiero%20agendar%20La%20Cochera%20Atelier%20(servicio%20a%20domicilio)',
+    visualCard: 'domicilio',
+    mapSrc: ''
+  },
+  detailstudio: {
+    badge: 'LA COCHERA DETAIL STUDIO · LAS CONDES',
+    headline: 'Estudio de detallado integral y PPF',
+    addressTitle: 'Dirección de Taller',
+    addressHtml: 'Manquehue Norte 958, Las Condes, Santiago<br>Atención con previo agendamiento',
+    accessTitle: 'Modalidad de Atención',
+    accessHtml: 'Recepción exclusiva con previo agendamiento en bahías especializadas para corrección óptica, sellado cerámico y PPF.',
+    hoursTitle: 'Horario y Coordinación',
+    hoursHtml: 'Lunes a Sábado: Atención con previo agendamiento',
+    contactTitle: 'Contacto Inmediato',
+    contactHtml: '(+56) 9 4056 6309 · contacto@cochera.cl',
+    btnText: 'Abrir en Google Maps',
+    btnUrl: 'https://maps.google.com/?q=Manquehue+Norte+958+Las+Condes+Santiago+Chile',
+    visualCard: null,
+    mapSrc: 'https://maps.google.com/maps?q=Manquehue+Norte+958+Las+Condes+Santiago+Chile&t=&z=15&ie=UTF8&iwloc=&output=embed'
+  },
+  montemar: {
+    badge: 'LA COCHERA MONTEMAR · PRÓXIMA APERTURA',
+    headline: 'Próximamente en Concón — Febrero 2027',
+    addressTitle: 'Ubicación',
+    addressHtml: 'Montemar, Concón, Región de Valparaíso<br>Apertura programada: Febrero 2027',
+    accessTitle: 'Estado de Sede',
+    accessHtml: 'Nueva sede en desarrollo para llevar el estándar studio de La Cochera a la V Región.',
+    hoursTitle: 'Fecha Estimada',
+    hoursHtml: 'Febrero 2027',
+    contactTitle: 'Consultas y Novedades',
+    contactHtml: '(+56) 9 4056 6309 · contacto@cochera.cl',
+    btnText: 'Consultar por WhatsApp',
+    btnUrl: 'https://wa.me/56940566309?text=Hola,%20quiero%20consultar%20por%20la%20pr%C3%B3xima%20apertura%20de%20La%20Cochera%20Montemar%20en%20Conc%C3%B3n',
+    visualCard: 'montemar',
     mapSrc: ''
   }
 };
 
 function setupLocationSwitcher() {
-  const tabs = document.querySelectorAll('.loc-tab-btn');
+  const tablist = document.querySelector('.location-tabs-container');
+  const tabs = Array.from(document.querySelectorAll('.loc-tab-btn'));
+  const tabPanel = document.querySelector('.location-bento-grid');
   const infoCard = document.querySelector('.location-info-card');
   const mapCard = document.querySelector('.location-map-card');
   const mapIframe = document.querySelector('.map-iframe');
-  const domicilioCard = document.querySelector('.domicilio-visual-card');
+  const visualCards = Array.from(document.querySelectorAll('[data-visual-card]'));
 
   if (!tabs.length || !infoCard) return;
 
@@ -859,6 +861,10 @@ function setupLocationSwitcher() {
       const isActive = tab.dataset.loc === locKey;
       tab.classList.toggle('active', isActive);
       tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      tab.tabIndex = isActive ? 0 : -1;
+      if (isActive && tabPanel && tab.id) {
+        tabPanel.setAttribute('aria-labelledby', tab.id);
+      }
     });
 
     infoCard.classList.add('updating');
@@ -881,12 +887,15 @@ function setupLocationSwitcher() {
         actionBtnText.textContent = data.btnText;
       }
 
-      if (data.isDomicilio) {
-        if (mapIframe) mapIframe.style.display = 'none';
-        if (domicilioCard) domicilioCard.style.display = 'flex';
-      } else {
-        if (domicilioCard) domicilioCard.style.display = 'none';
-        if (mapIframe) {
+      visualCards.forEach((card) => {
+        const shouldShow = data.visualCard && card.dataset.visualCard === data.visualCard;
+        card.style.display = shouldShow ? 'flex' : 'none';
+      });
+
+      if (mapIframe) {
+        if (data.visualCard) {
+          mapIframe.style.display = 'none';
+        } else {
           mapIframe.style.display = 'block';
           if (mapIframe.src !== data.mapSrc) {
             mapIframe.src = data.mapSrc;
@@ -899,9 +908,28 @@ function setupLocationSwitcher() {
     }, 140);
   }
 
-  tabs.forEach((tab) => {
+  tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
       selectLocation(tab.dataset.loc);
     });
+
+    tab.addEventListener('keydown', (e) => {
+      let nextIndex = null;
+      if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIndex = 0;
+      else if (e.key === 'End') nextIndex = tabs.length - 1;
+
+      if (nextIndex !== null) {
+        e.preventDefault();
+        const nextTab = tabs[nextIndex];
+        nextTab.focus();
+        selectLocation(nextTab.dataset.loc);
+      }
+    });
   });
+
+  if (tablist) {
+    tablist.dataset.ready = 'true';
+  }
 }
